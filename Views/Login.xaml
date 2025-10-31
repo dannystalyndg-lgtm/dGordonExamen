@@ -1,0 +1,46 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="dGordonExamen.Views.Login"
+             Title="Login"
+             Padding="25">
+
+    <ScrollView>
+        <VerticalStackLayout Spacing="20">
+
+            <!-- Logo local (en Resources/Images) -->
+            <Image Source="logo1.png"
+
+                   HeightRequest="120"
+                   Aspect="AspectFit"
+                   HorizontalOptions="Center" />
+
+            <!-- Título simple: rojo, tamaño 20 -->
+            <Label Text="INICIO DE SESIÓN"
+                   TextColor="Red"
+                   FontSize="20"
+                   FontAttributes="Bold"
+                   HorizontalOptions="Center" />
+
+            <!-- Entradas -->
+            <Entry x:Name="txtUsuario"
+                   Placeholder="Usuario" />
+
+            <Entry x:Name="txtPassword"
+                   Placeholder="Contraseña"
+                   IsPassword="True" />
+
+            <!-- Botones -->
+            <Button Text="Iniciar sesión"
+                    Clicked="BtnIniciar_Clicked" />
+
+            <Button Text="Acerca de"
+                    Clicked="BtnAcercaDe_Clicked" />
+
+            <!-- Ayuda (opcional) -->
+            <Label Text="Usuarios válidos: estudiante2025/moviles · uisrael/2025 · sistemas/2025_1"
+                   FontSize="12"
+                   HorizontalOptions="Center" />
+        </VerticalStackLayout>
+    </ScrollView>
+</ContentPage>

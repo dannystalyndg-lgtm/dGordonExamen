@@ -1,0 +1,70 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="dGordonExamen.Views.Registro"
+             Title="Registro"
+             Padding="25">
+
+    <ScrollView>
+        <VerticalStackLayout Spacing="14">
+
+            <!-- Usuario conectado -->
+            <Label x:Name="lblUsuario"
+                   HorizontalOptions="End"
+                   FontAttributes="Bold"
+                   TextColor="#111827" />
+
+            <!-- Título -->
+            <Label Text="REGISTRO"
+                   TextColor="Blue"
+                   FontSize="22"
+                   FontAttributes="Bold"
+                   HorizontalOptions="Center" />
+
+            <!-- Grid 2 Filas x 3 Columnas -->
+            <Grid ColumnSpacing="10" RowSpacing="10"
+                  RowDefinitions="Auto,Auto"
+                  ColumnDefinitions="Auto,Auto,*">
+
+                <Label Grid.Row="0" Grid.Column="0" Text="NOMBRE"   FontAttributes="Bold"/>
+                <Label Grid.Row="0" Grid.Column="1" Text="APELLIDO" FontAttributes="Bold"/>
+                <Label Grid.Row="0" Grid.Column="2" Text="Voltiamperios VA" FontAttributes="Bold"/>
+
+                <Entry  x:Name="txtNombre"   Grid.Row="1" Grid.Column="0" Placeholder="Ingresar nombre"/>
+                <Entry  x:Name="txtApellido" Grid.Row="1" Grid.Column="1" Placeholder="Ingresar apellido"/>
+                <Picker x:Name="pkVa"        Grid.Row="1" Grid.Column="2" Title="Seleccionar VA"/>
+            </Grid>
+
+            <!-- Grid 4 Filas x 2 Columnas -->
+            <Grid ColumnSpacing="10" RowSpacing="12"
+                  RowDefinitions="Auto,Auto,Auto,Auto"
+                  ColumnDefinitions="Auto,*">
+
+                <Label Grid.Row="0" Grid.Column="0" Text="FECHA" FontAttributes="Bold"/>
+                <DatePicker x:Name="dpFecha" Grid.Row="0" Grid.Column="1" />
+
+                <Label Grid.Row="1" Grid.Column="0" Text="CIUDAD" FontAttributes="Bold"/>
+                <Picker x:Name="pkCiudad" Grid.Row="1" Grid.Column="1" Title="Seleccione ciudad"/>
+
+                <Label Grid.Row="2" Grid.Column="0" Text="Monto Inicial" FontAttributes="Bold"/>
+                <Entry  x:Name="txtMontoInicial" Grid.Row="2" Grid.Column="1"
+                        Keyboard="Numeric" Placeholder="Ingrese el monto inicial (opcional)"/>
+
+                <Button Grid.Row="3" Grid.Column="0"
+                        Text="Calcular Pago mensual"
+                        BackgroundColor="#5B4BDB" TextColor="White"
+                        CornerRadius="8" HeightRequest="44"
+                        Clicked="BtnCalcular_Clicked"/>
+
+                <Entry  x:Name="txtCuotaMensual" Grid.Row="3" Grid.Column="1"
+                        IsReadOnly="True" Placeholder="Cuota mensual (calculada)"/>
+            </Grid>
+
+            <!-- Fuera del grid -->
+            <Button Text="Ver resumen"
+                    BackgroundColor="#5B4BDB" TextColor="White"
+                    CornerRadius="8" HeightRequest="44"
+                    Clicked="BtnVerResumen_Clicked"/>
+        </VerticalStackLayout>
+    </ScrollView>
+</ContentPage>

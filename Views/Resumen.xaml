@@ -1,0 +1,63 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="dGordonExamen.Views.Resumen"
+             Title="Resumen"
+             Padding="25">
+
+    <ScrollView>
+        <VerticalStackLayout Spacing="14">
+
+            <!-- Usuario conectado -->
+            <Label x:Name="lblUsuario"
+                   HorizontalOptions="End"
+                   FontAttributes="Bold"
+                   TextColor="#111827" />
+
+            <!-- Título -->
+            <Label Text="RESUMEN"
+                   TextColor="Blue"
+                   FontSize="22"
+                   FontAttributes="Bold"
+                   HorizontalOptions="Center" />
+
+            <!-- Grid 8 filas x 2 columnas -->
+            <Grid ColumnDefinitions="Auto,*"
+                  RowDefinitions="Auto,Auto,Auto,Auto,Auto,Auto,Auto,Auto"
+                  ColumnSpacing="10"
+                  RowSpacing="8">
+
+                <Label Grid.Row="0" Grid.Column="0" Text="Nombre" FontAttributes="Bold"/>
+                <Label Grid.Row="0" Grid.Column="1" x:Name="vNombre"/>
+
+                <Label Grid.Row="1" Grid.Column="0" Text="Apellido" FontAttributes="Bold"/>
+                <Label Grid.Row="1" Grid.Column="1" x:Name="vApellido"/>
+
+                <Label Grid.Row="2" Grid.Column="0" Text="VA" FontAttributes="Bold"/>
+                <Label Grid.Row="2" Grid.Column="1" x:Name="vVa"/>
+
+                <Label Grid.Row="3" Grid.Column="0" Text="Fecha" FontAttributes="Bold"/>
+                <Label Grid.Row="3" Grid.Column="1" x:Name="vFecha"/>
+
+                <Label Grid.Row="4" Grid.Column="0" Text="Ciudad" FontAttributes="Bold"/>
+                <Label Grid.Row="4" Grid.Column="1" x:Name="vCiudad"/>
+
+                <Label Grid.Row="5" Grid.Column="0" Text="Monto Inicial" FontAttributes="Bold"/>
+                <Label Grid.Row="5" Grid.Column="1" x:Name="vMontoInicial"/>
+
+                <Label Grid.Row="6" Grid.Column="0" Text="Cuota mensual" FontAttributes="Bold"/>
+                <Label Grid.Row="6" Grid.Column="1" x:Name="vCuotaMensual"/>
+
+                <Label Grid.Row="7" Grid.Column="0" Text="Pago Total" FontAttributes="Bold"/>
+                <Label Grid.Row="7" Grid.Column="1" x:Name="vPagoTotal" FontAttributes="Bold"/>
+            </Grid>
+
+            <Button Text="Cerrar sesión"
+                    BackgroundColor="#5B4BDB"
+                    TextColor="White"
+                    CornerRadius="8"
+                    HeightRequest="44"
+                    Clicked="BtnCerrarSesion_Clicked"/>
+        </VerticalStackLayout>
+    </ScrollView>
+</ContentPage>
